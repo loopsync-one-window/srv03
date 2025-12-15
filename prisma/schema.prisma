@@ -1,0 +1,114 @@
+// Prisma schema for Vision-X backend
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(uuid()) @db.Uuid
+  email      String   @unique
+  created_at DateTime @default(now())
+
+  sessions   Session[]
+  states     AgentState?
+  runs       AgentRun[]
+  accessId   UserAccessId?
+  refreshTokens RefreshToken[]
+  threads    Thread[]
+
+  @@map("users")
+}
+
+model Session {
+  id         String   @id @default(uuid()) @db.Uuid
+  user_id    String   @db.Uuid
+  token      String   @unique
+  created_at DateTime @default(now())
+  expires_at DateTime?
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model AgentState {
+  id            String   @id @default(uuid()) @db.Uuid
+  user_id       String   @unique @db.Uuid
+  goal          String?
+  steps         Json
+  last_response Json?
+  updated_at    DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("agent_states")
+}
+
+model AgentRun {
+  id               String   @id @default(uuid()) @db.Uuid
+  user_id          String   @db.Uuid
+  created_at       DateTime @default(now())
+  goal             String
+  page_url         String?
+  page_title       String?
+  request_snapshot Json
+  response_message String
+  response_actions Json
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("agent_runs")
+}
+
+model UserAccessId {
+  user_id    String   @id @db.Uuid
+  access_id  String   @unique @db.VarChar(5)
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("user_access_ids")
+}
+
+model RefreshToken {
+  token      String   @id
+  user_id    String   @db.Uuid
+  created_at DateTime @default(now())
+  revoked_at DateTime?
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+model Thread {
+  id         String   @id @default(uuid()) @db.Uuid
+  user_id    String   @db.Uuid
+  title      String?
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
+  deleted_at DateTime?
+
+  user     User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@map("threads")
+}
+
+model Message {
+  id         String   @id @default(uuid()) @db.Uuid
+  thread_id  String   @db.Uuid
+  role       String   @db.VarChar(16)
+  content    String   @db.Text
+  metadata   Json?
+  created_at DateTime @default(now())
+
+  thread Thread @relation(fields: [thread_id], references: [id], onDelete: Cascade)
+
+  @@map("messages")
+}

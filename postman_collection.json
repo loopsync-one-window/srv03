@@ -1,0 +1,420 @@
+{
+  "info": {
+    "name": "Ceres Server API",
+    "_postman_id": "8f5c0c0a-2d7b-4b3f-9b9d-ceres-postman",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:9000" },
+    { "key": "token", "value": "" },
+    { "key": "refresh_token", "value": "" },
+    { "key": "threadId", "value": "" },
+    { "key": "systemKey", "value": "ceres.access.9048BBDGEB32" },
+    { "key": "accessToken", "value": "" },
+    { "key": "email", "value": "user@example.com" },
+    { "key": "collectionId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /visionx/health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/visionx/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /auth/register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST /auth/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"access_id\": \"12345\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/auth/refresh",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agent",
+      "item": [
+        {
+          "name": "POST /visionx/agent",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/visionx/agent",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"goal\": \"Summarize this page\",\n  \"page\": {\n    \"url\": \"https://example.com\",\n    \"title\": \"Example\",\n    \"viewport\": { \"width\": 1920, \"height\": 1080 },\n    \"scroll\": { \"x\": 0, \"y\": 0 },\n    \"headings\": [{ \"level\": 1, \"text\": \"Welcome\" }],\n    \"images\": [],\n    \"links\": [],\n    \"buttons\": [],\n    \"inputs\": [],\n    \"forms\": [],\n    \"interactiveElements\": [\n      {\n        \"ref\": \"vx_1\",\n        \"tag\": \"a\",\n        \"text\": \"Home\",\n        \"href\": \"/\",\n        \"role\": null,\n        \"inputType\": null,\n        \"clickable\": true,\n        \"bounds\": { \"x\": 0, \"y\": 0, \"width\": 100, \"height\": 20 },\n        \"attributes\": {}\n      }\n    ],\n    \"rawTextBlocks\": [\n      { \"text\": \"Hello world\", \"bounds\": { \"x\": 0, \"y\": 100, \"width\": 800, \"height\": 200 } }\n    ]\n  },\n  \"threadId\": \"{{threadId}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "State",
+      "item": [
+        {
+          "name": "GET /visionx/state",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "header": [],
+            "url": "{{baseUrl}}/visionx/state"
+          }
+        },
+        {
+          "name": "POST /visionx/state",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/visionx/state",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"goal\": \"Help me research pricing\",\n  \"steps\": [\n    \"Open pricing page\",\n    \"Extract table\",\n    \"Summarize differences\"\n  ],\n  \"lastResponse\": {\n    \"message\": \"Starting research\",\n    \"actions\": []\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Threads",
+      "item": [
+        {
+          "name": "POST /threads",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/threads",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"initialTitle\": \"My first thread\",\n  \"initialMessage\": \"Hello there\",\n  \"metadata\": { \"source\": \"postman\" }\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PATCH /threads/:id/title",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/threads/{{threadId}}/title",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New title\"\n  \n  // or use auto generation\n  // \"auto\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST /threads/:id/messages",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/threads/{{threadId}}/messages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"user\",\n  \"content\": \"This is a message\",\n  \"metadata\": { \"tags\": [\"example\"] }\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET /threads",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "header": [],
+            "url": "{{baseUrl}}/threads"
+          }
+        },
+        {
+          "name": "GET /threads/:id/messages",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "header": [],
+            "url": "{{baseUrl}}/threads/{{threadId}}/messages"
+          }
+        },
+        {
+          "name": "DELETE /threads/:id",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "header": [],
+            "url": "{{baseUrl}}/threads/{{threadId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "item": [
+        {
+          "name": "POST /feedback",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"goal\": \"Automate onboarding\",\n  \"responseText\": \"Great plan, let's refine steps.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET /feedback",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "header": [],
+            "url": "{{baseUrl}}/feedback"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ceres v1",
+      "item": [
+        {
+          "name": "GET /v1/user/access-code",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-Pepron-Key", "value": "{{systemKey}}" },
+              { "key": "accessToken", "value": "{{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/v1/user/access-code?email={{email}}"
+          }
+        },
+        {
+          "name": "POST /v1/user/access-code/update",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Pepron-Key", "value": "{{systemKey}}" },
+              { "key": "accessToken", "value": "{{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/v1/user/access-code/update",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST /v1/user/access-code/recover",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Pepron-Key", "value": "{{systemKey}}" },
+              { "key": "accessToken", "value": "{{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/v1/user/access-code/recover",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET /v1/user/usage/status",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-Pepron-Key", "value": "{{systemKey}}" },
+              { "key": "accessToken", "value": "{{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/v1/user/usage/status?email={{email}}"
+          }
+        },
+        {
+          "name": "GET /v1/ceres/collections",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-Pepron-Key", "value": "{{systemKey}}" },
+              { "key": "accessToken", "value": "{{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/v1/ceres/collections?email={{email}}"
+          }
+        },
+        {
+          "name": "GET /v1/ceres/collections/:id/:email",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-Pepron-Key", "value": "{{systemKey}}" },
+              { "key": "accessToken", "value": "{{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/v1/ceres/collections/{{collectionId}}/{{email}}"
+          }
+        },
+        {
+          "name": "POST /v1/ceres/collections",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Pepron-Key", "value": "{{systemKey}}" },
+              { "key": "accessToken", "value": "{{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/v1/ceres/collections",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"goal\": \"Summarize this page\",\n  \"response\": {\n    \"message\": \"ok\",\n    \"actions\": []\n  },\n  \"session\": \"CERES-9089\",\n  \"interaction\": \"Ceres Assist Interaction\",\n  \"requestId\": \"REQ-12345\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
